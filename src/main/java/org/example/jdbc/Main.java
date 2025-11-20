@@ -1,7 +1,6 @@
 package org.example.jdbc;
 
-import java.sql.Connection;
-import java.sql.SQLException;
+import org.example.jdbc.init.DatabaseInitService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

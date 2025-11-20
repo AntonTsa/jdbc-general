@@ -1,5 +1,7 @@
-package org.example.jdbc;
+package org.example.jdbc.init;
 
+import org.example.jdbc.util.SQLFileReader;
+import org.example.jdbc.config.Database;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

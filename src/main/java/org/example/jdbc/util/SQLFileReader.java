@@ -1,4 +1,4 @@
-package org.example.jdbc;
+package org.example.jdbc.util;
 
 import java.io.FileReader;
 import java.util.Arrays;
