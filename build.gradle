@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'checkstyle'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+    implementation 'com.h2database:h2:2.4.240'
+    implementation 'org.postgresql:postgresql:42.7.8'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+checkstyle {
+    toolVersion = '12.0.1'
+    configFile = file("checkstyle.xml")
+    ignoreFailures = false
+}
+
+checkstyleMain {
+    source ='src/main/java'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'org.example.jdbc.Main'
+}

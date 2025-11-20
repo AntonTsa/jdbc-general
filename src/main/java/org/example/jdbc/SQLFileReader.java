@@ -1,0 +1,25 @@
+package org.example.jdbc;
+
+import java.io.FileReader;
+import java.util.Arrays;
+
+public class SQLFileReader {
+    private static final String FILE_PATH = "./src/main/resources/sql";
+
+    public static String readFile(String file) {
+        StringBuilder fileContent = new StringBuilder();
+        char[] buffer = new char[256];
+        int c;
+        try (FileReader reader = new FileReader(FILE_PATH + file)) {
+            while ((c = reader.read(buffer)) != -1) {
+                if (c < 256) {
+                    buffer = Arrays.copyOf(buffer, c);
+                }
+                fileContent.append(buffer);
+            }
+        } catch (Exception e) {
+            System.out.println("Message: " + e.getMessage());
+        }
+        return fileContent.toString().replace('\n', ' ');
+    }
+}
