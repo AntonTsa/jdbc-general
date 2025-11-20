@@ -15,7 +15,7 @@ public final class Database {
     private Connection connection;
 
     private Database() {
-        String dbUrl = "jdbc:h2:~/test";
+        String dbUrl = "jdbc:h2:tcp://localhost/~/test";
         String dbUsername = "sa";
         String dbPassword = "";
 

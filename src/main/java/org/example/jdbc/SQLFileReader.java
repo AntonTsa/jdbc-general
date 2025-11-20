@@ -4,7 +4,7 @@ import java.io.FileReader;
 import java.util.Arrays;
 
 public class SQLFileReader {
-    private static final String FILE_PATH = "./src/main/resources/sql";
+    private static final String FILE_PATH = "./src/main/resources/sql/";
 
     public static String readFile(String file) {
         StringBuilder fileContent = new StringBuilder();

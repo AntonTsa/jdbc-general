@@ -17,13 +17,10 @@ public class Main {
      * @param args - args
      */
     public static void main(String[] args) {
-        System.out.println("Hello World");
-        Connection connection = Database.getInstance().getConnection();
+        LOGGER.info("Application started...");
+        DatabaseInitService initService = new DatabaseInitService();
+        initService.initDb();
+        LOGGER.info("Database initialized");
 
-        try {
-            connection.beginRequest();
-        } catch (SQLException e) {
-            LOGGER.error(e.getMessage());
-        }
     }
 }
