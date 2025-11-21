@@ -3,9 +3,18 @@ package org.example.jdbc.util;
 import java.io.FileReader;
 import java.util.Arrays;
 
-public class SQLFileReader {
+/**
+ * Utility to get sql queries from files.
+ */
+public class SqlFileReader {
     private static final String FILE_PATH = "./src/main/resources/sql/";
 
+    /**
+     * Get SQL query from file.
+     *
+     * @param file - filename
+     * @return - sql query
+     */
     public static String readFile(String file) {
         StringBuilder fileContent = new StringBuilder();
         char[] buffer = new char[256];
