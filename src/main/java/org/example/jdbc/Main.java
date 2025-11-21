@@ -1,7 +1,10 @@
 package org.example.jdbc;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.example.jdbc.query.DatabaseQueryService;
 import org.example.jdbc.query.LongestProject;
+import org.example.jdbc.query.MaxProjectsClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +23,8 @@ public class Main {
      * @param args - args
      */
     public static void main(String[] args) {
-        LOGGER.info("Application started...");
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        LOGGER.info("Application is running");
 //        DatabaseInitService initService = new DatabaseInitService();
 //        initService.initDb();
 //        LOGGER.info("Database initialized");
@@ -30,11 +34,17 @@ public class Main {
 
         DatabaseQueryService queryService = new DatabaseQueryService();
         List<LongestProject> longestProjects = queryService.findLargestProject();
-
-        LOGGER.info("Largest Projects:\n{}",
+        LOGGER.info("Longest Projects: \n{}",
                 longestProjects.stream()
-                        .map(Object::toString)
+                        .map(gson::toJson)
+                        .collect(Collectors.joining("\n\t")));
+
+        List<MaxProjectsClient> maxProjectsClients = queryService.findMaxProjectsClient();
+        LOGGER.info("Clients with Most Projects:\n{}",
+                maxProjectsClients.stream()
+                        .map(gson::toJson)
                         .collect(Collectors.joining("\n")));
+
 
 
 
