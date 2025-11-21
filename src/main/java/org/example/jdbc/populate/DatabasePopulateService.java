@@ -12,16 +12,16 @@ import java.sql.Statement;
 public class DatabasePopulateService {
     private static final Logger LOGGER = LoggerFactory.getLogger(DatabasePopulateService.class);
 
-
-    public void populate() {
+    public int populate() {
+        int result = 0;
         try {
             Connection connection = Database.getInstance().getConnection();
             Statement statement = connection.createStatement();
             String sql = SQLFileReader.readFile("populate_db.sql");
-            int result = statement.executeUpdate(sql);
-            LOGGER.info("Population successful! {} rows affected", result);
+            result = statement.executeUpdate(sql);
         } catch (SQLException e) {
             LOGGER.error(e.getMessage());
         }
+        return result;
     }
 }
