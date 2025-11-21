@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import org.example.jdbc.query.DatabaseQueryService;
 import org.example.jdbc.query.LongestProject;
 import org.example.jdbc.query.MaxProjectsClient;
+import org.example.jdbc.query.MaxSalaryWorker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,9 +46,10 @@ public class Main {
                         .map(gson::toJson)
                         .collect(Collectors.joining("\n")));
 
-
-
-
-
+        List<MaxSalaryWorker> maxSalaryWorkers = queryService.findMaxSalaryWorkers();
+        LOGGER.info("Workers with Max Salary:\n{}",
+                maxSalaryWorkers.stream()
+                        .map(gson::toJson)
+                        .collect(Collectors.joining("\n")));
     }
 }

@@ -60,4 +60,27 @@ public class DatabaseQueryService {
         }
         return projects;
     }
+
+    public List<MaxSalaryWorker> findMaxSalaryWorkers() {
+        List<MaxSalaryWorker> workers = new ArrayList<>();
+        try {
+            Connection connection = Database.getInstance().getConnection();
+            Statement statement = connection.createStatement();
+            String sql = SQLFileReader.readFile("find_max_salary_worker.sql");
+
+            ResultSet rs = statement.executeQuery(sql);
+
+            while(rs.next()) {
+                workers.add(
+                        new MaxSalaryWorker(
+                                rs.getString("NAME"),
+                                rs.getInt("SALARY")
+                        )
+                );
+            }
+        } catch (SQLException e) {
+            LOGGER.error(e.getMessage());
+        }
+        return workers;
+    }
 }
