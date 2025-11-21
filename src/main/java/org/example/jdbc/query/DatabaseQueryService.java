@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -105,5 +106,29 @@ public class DatabaseQueryService {
             LOGGER.error(e.getMessage());
         }
         return projects;
+    }
+
+    public List<YoungestOrEldestWorker> findYoungestOrEldestWorker() {
+        List<YoungestOrEldestWorker> workers = new ArrayList<>();
+        try {
+            Connection connection = Database.getInstance().getConnection();
+            Statement statement = connection.createStatement();
+            String sql = SQLFileReader.readFile("find_youngest_eldest_workers.sql");
+
+            ResultSet rs = statement.executeQuery(sql);
+
+            while(rs.next()) {
+                workers.add(
+                        new YoungestOrEldestWorker(
+                                Type.valueOf(rs.getString("TYPE")),
+                                rs.getString("NAME"),
+                                LocalDate.parse(rs.getString("BIRTHDAY"))
+                        )
+                );
+            }
+        } catch (SQLException e) {
+            LOGGER.error(e.getMessage());
+        }
+        return workers;
     }
 }
