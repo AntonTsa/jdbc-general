@@ -1,6 +1,7 @@
 package org.example.jdbc;
 
 import org.example.jdbc.init.DatabaseInitService;
+import org.example.jdbc.populate.DatabasePopulateService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +21,8 @@ public class Main {
         DatabaseInitService initService = new DatabaseInitService();
         initService.initDb();
         LOGGER.info("Database initialized");
+        DatabasePopulateService populateService = new DatabasePopulateService();
+        populateService.populate();
 
     }
 }
