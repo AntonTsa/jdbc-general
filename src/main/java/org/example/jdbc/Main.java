@@ -2,10 +2,7 @@ package org.example.jdbc;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import org.example.jdbc.query.DatabaseQueryService;
-import org.example.jdbc.query.LongestProject;
-import org.example.jdbc.query.MaxProjectsClient;
-import org.example.jdbc.query.MaxSalaryWorker;
+import org.example.jdbc.query.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,6 +46,12 @@ public class Main {
         List<MaxSalaryWorker> maxSalaryWorkers = queryService.findMaxSalaryWorkers();
         LOGGER.info("Workers with Max Salary:\n{}",
                 maxSalaryWorkers.stream()
+                        .map(gson::toJson)
+                        .collect(Collectors.joining("\n")));
+
+        List<ProjectPrice> projectPrices = queryService.findProjectPrice();
+        LOGGER.info("Projects with their Prices:\n{}",
+                projectPrices.stream()
                         .map(gson::toJson)
                         .collect(Collectors.joining("\n")));
     }

@@ -83,4 +83,27 @@ public class DatabaseQueryService {
         }
         return workers;
     }
+
+    public List<ProjectPrice> findProjectPrice() {
+        List<ProjectPrice> projects = new ArrayList<>();
+        try {
+            Connection connection = Database.getInstance().getConnection();
+            Statement statement = connection.createStatement();
+            String sql = SQLFileReader.readFile("find_project_prices.sql");
+
+            ResultSet rs = statement.executeQuery(sql);
+
+            while(rs.next()) {
+                projects.add(
+                        new ProjectPrice(
+                                rs.getString("NAME"),
+                                rs.getInt("PRICE")
+                        )
+                );
+            }
+        } catch (SQLException e) {
+            LOGGER.error(e.getMessage());
+        }
+        return projects;
+    }
 }
