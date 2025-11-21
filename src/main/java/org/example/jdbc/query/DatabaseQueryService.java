@@ -37,4 +37,27 @@ public class DatabaseQueryService {
         }
         return projects;
     }
+
+    public List<MaxProjectsClient> findMaxProjectsClient() {
+        List<MaxProjectsClient> projects = new ArrayList<>();
+        try {
+            Connection connection = Database.getInstance().getConnection();
+            Statement statement = connection.createStatement();
+            String sql = SQLFileReader.readFile("find_max_projects_client.sql");
+
+            ResultSet rs = statement.executeQuery(sql);
+
+            while(rs.next()) {
+                projects.add(
+                        new MaxProjectsClient(
+                                rs.getString("NAME"),
+                                rs.getInt("PROJECT_COUNT")
+                        )
+                );
+            }
+        } catch (SQLException e) {
+            LOGGER.error(e.getMessage());
+        }
+        return projects;
+    }
 }
